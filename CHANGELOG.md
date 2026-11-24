@@ -2,6 +2,14 @@
 
 Versionamento semântico. Projetos que usam o kit como dependência: veja [docs/usar-como-dependencia.md](docs/usar-como-dependencia.md).
 
+## 2.6.0 — 2026-11-24
+
+### Novo: serviços de leitura do ERP
+
+- `consultarServico(nome, corpo)` em `sankhya-kit/servicos.js` chama, na sessão de quem abre o dashboard, os serviços da lista fixa `SERVICOS_LEITURA`: `SessionManagerSP.getCoreSessions` (sessões abertas, tela Administração do Servidor) e `SasConsoleSP.getSummary` (licenças em uso, tela Gestão de Licenças). Guia: [serviços do ERP](docs/servicos-do-erp.md).
+- `"servicos"` no `dashboard.json` declara os serviços usados; o build recusa nome fora da lista. Serviço do `sasserver` faz o build gravar a sessão do mge na entrada (`<meta name="snk-sessao">`); sem ele, nada muda no pacote.
+- Proxy de desenvolvimento: `POST /api/servico`, só a lista, pela API Gateway. Emulador: `/<módulo>/service.sbr` com o mesmo executor. A API Gateway não atende o `sasserver`: esses respondem erro fora do ERP.
+
 ## 2.5.0 — 2026-11-24
 
 ### Novo: vários painéis ao mesmo tempo

@@ -57,7 +57,7 @@ Encontrou um problema? Abra uma issue com o modelo **"Problema no ERP"** e cole 
 bin/sankhya-dash.mjs     CLI única (os scripts npm chamam ela)
 lib/                     build, pacote (.zip + verificação), regras do JSP, emulador, comandos
 proxy/                   proxy local SÓ de desenvolvimento: SQL → API do Sankhya com o .env (só leitura)
-runtime/                 código que roda no navegador: dados.js, parametros.js, erp.js, SankhyaJX
+runtime/                 código que roda no navegador: dados.js, servicos.js, parametros.js, erp.js, SankhyaJX
 modelos/                 modelos de dashboard (vite, jsp, html) e as páginas do diagnóstico
 docs/                    documentação
 dashboards/              seus dashboards (cada pasta é um)

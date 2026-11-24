@@ -4,6 +4,9 @@
 // (DbExplorerSP.executeQuery) e devolve a resposta crua do Sankhya — o mesmo formato que o ERP
 // devolve ao SankhyaJX em produção, para que runtime/dados.js trate os dois igual.
 //
+// Também chama, em /api/servico, os serviços da lista fixa de leitura do kit (SERVICOS_LEITURA em
+// runtime/servicos.js); qualquer outro serviço é recusado.
+//
 // NUNCA faz parte do build: só roda na sua máquina, escuta apenas em 127.0.0.1 e aceita só SELECT/WITH.
 // Normalmente é iniciado pelo `npm run dev`. Para rodar sozinho: npm run proxy
 // Lê o .env da pasta onde o comando roda (a raiz do projeto).
@@ -12,6 +15,7 @@ import { pathToFileURL } from 'node:url';
 import { lerEnv } from './env.mjs';
 import { SankhyaCliente } from './sankhya-cliente.mjs';
 import { ARQUIVO_ENV } from '../lib/projeto.mjs';
+import { validarServico } from '../runtime/servicos.js';
 
 const SERVICO = 'DbExplorerSP.executeQuery';
 const ENDPOINT_SQL = `/gateway/v1/mge/service.sbr?serviceName=${SERVICO}&outputType=json`;
@@ -85,6 +89,25 @@ export function criarExecutor() {
   };
 }
 
+/**
+ * Executor de serviços de leitura: só os da lista SERVICOS_LEITURA, pela API Gateway com as credenciais do .env.
+ * Usado pelo proxy (/api/servico) e pelo emulador. Lança Error para serviço fora da lista.
+ * @returns {(servico: string, corpo?: object|null) => Promise<object>}
+ */
+export function criarExecutorServico() {
+  const cliente = new SankhyaCliente(lerEnv(ARQUIVO_ENV));
+  return async (servico, corpo = null) => {
+    const { modulo } = validarServico(servico);
+    const inicio = performance.now();
+    const endpoint = `/gateway/v1/${modulo}/service.sbr?serviceName=${encodeURIComponent(servico)}&outputType=json`;
+    const resposta = await cliente.post(endpoint, { serviceName: servico, requestBody: corpo ?? null });
+    const ms = Math.round(performance.now() - inicio);
+    const aviso = String(resposta?.status) === '1' ? '' : `  ${String(resposta?.statusMessage ?? '').slice(0, 80)}`;
+    console.log(`[proxy] ${String(ms).padStart(6)} ms  status=${resposta?.status}  serviço ${servico}${aviso}`);
+    return resposta;
+  };
+}
+
 /** Converte falhas de rede/HTTP numa mensagem para o usuário. */
 export function mensagemDeFalha(e) {
   const causa = e.cause?.code || e.cause?.message;
@@ -102,6 +125,7 @@ export function mensagemDeFalha(e) {
  */
 export async function iniciarProxy({ porta = 8787, jspDados } = {}) {
   const executar = criarExecutor();
+  const executarServico = criarExecutorServico();
   const executarSql = async (sql) => {
     try {
       return await executar(sql);
@@ -114,10 +138,11 @@ export async function iniciarProxy({ porta = 8787, jspDados } = {}) {
     if (!hostLocal(req)) return erro(res, 403, 'Host não permitido.');
     if (req.method === 'GET' && req.url === '/api/saude') return responder(res, 200, { ok: true });
     if (req.method === 'GET' && req.url.startsWith('/api/dados?')) return servirDados(req, res);
-    if (req.method !== 'POST' || req.url !== '/api/sql') return erro(res, 404, 'Rota inexistente.');
+    if (req.method !== 'POST' || !['/api/sql', '/api/servico'].includes(req.url)) return erro(res, 404, 'Rota inexistente.');
     if (!String(req.headers['content-type'] || '').includes('application/json')) {
       return erro(res, 415, 'Envie Content-Type: application/json.');
     }
+    if (req.url === '/api/servico') return servirServico(req, res);
 
     let sql;
     try {
@@ -135,6 +160,23 @@ export async function iniciarProxy({ porta = 8787, jspDados } = {}) {
       erro(res, 502, msg);
     }
   });
+
+  async function servirServico(req, res) {
+    let pedido;
+    try {
+      pedido = JSON.parse((await lerCorpo(req)) || '{}');
+      validarServico(pedido.servico);
+    } catch (e) {
+      return erro(res, 400, e instanceof SyntaxError ? 'JSON inválido.' : e.message);
+    }
+    try {
+      responder(res, 200, await executarServico(pedido.servico, pedido.corpo ?? null));
+    } catch (e) {
+      const msg = mensagemDeFalha(e);
+      console.error(`[proxy] erro: ${msg}`);
+      erro(res, 502, msg);
+    }
+  }
 
   async function servirDados(req, res) {
     const html = (codigo, corpo) => {
@@ -161,7 +203,7 @@ export async function iniciarProxy({ porta = 8787, jspDados } = {}) {
     servidor.once('error', (e) => falha(new Error(`Não foi possível usar a porta ${porta}: ${e.message}`)));
     servidor.listen(porta, '127.0.0.1', ok);
   });
-  console.log(`[proxy] ouvindo em http://127.0.0.1:${porta}  (POST /api/sql${jspDados ? ', GET /api/dados' : ''}, somente leitura)`);
+  console.log(`[proxy] ouvindo em http://127.0.0.1:${porta}  (POST /api/sql, POST /api/servico${jspDados ? ', GET /api/dados' : ''}, somente leitura)`);
   return servidor;
 }
 
