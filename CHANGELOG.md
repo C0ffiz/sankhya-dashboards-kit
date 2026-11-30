@@ -9,6 +9,12 @@ Versionamento semântico. Projetos que usam o kit como dependência: veja [docs/
 - `consultarServico(nome, corpo)` em `sankhya-kit/servicos.js` chama, na sessão de quem abre o dashboard, os serviços da lista fixa `SERVICOS_LEITURA`: `SessionManagerSP.getCoreSessions` (sessões abertas, tela Administração do Servidor) e `SasConsoleSP.getSummary` (licenças em uso, tela Gestão de Licenças). Guia: [serviços do ERP](docs/servicos-do-erp.md).
 - `"servicos"` no `dashboard.json` declara os serviços usados; o build recusa nome fora da lista. Serviço do `sasserver` faz o build gravar a sessão do mge na entrada (`<meta name="snk-sessao">`); sem ele, nada muda no pacote.
 - Proxy de desenvolvimento: `POST /api/servico`, só a lista, pela API Gateway. Emulador: `/<módulo>/service.sbr` com o mesmo executor. A API Gateway não atende o `sasserver`: esses respondem erro fora do ERP.
+## 2.5.1 — 2026-11-25
+
+### Correção
+
+- `npm run emular` sem `--porta` falhava com "portaLivre is not defined": faltava o import em `lib/comandos/emular.mjs`.
+- Teste novo (`test/comandos.test.mjs`): todo comando importa de `lib/projeto.mjs` o que usa.
 
 ## 2.5.0 — 2026-11-24
 
