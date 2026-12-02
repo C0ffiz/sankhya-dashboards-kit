@@ -64,14 +64,19 @@ Como chegam ao JSP: cada `<parameter id="X">` vira **atributo da requisição** 
 
 ### Testar na sua máquina
 
-**Pelo menu lateral (como no ERP).** O `npm run emular` (e o `npm run dev` da stack jsp) abre `http://127.0.0.1:5299/` com os filtros à esquerda e o componente à direita. Escolha os valores e clique em **Aplicar**: a página recebe cada valor pelo `id` do campo, como o ERP faz. A caixa no rodapé do menu mostra o mesmo filtro em forma de `--param`.
+**Pelo menu lateral (como no ERP).** `npm run dev -- fiscal` (stack jsp) gera o pacote e abre o navegador em `http://127.0.0.1:5299/`, com os filtros à esquerda e o componente à direita. Escolha os valores e clique em **Aplicar**: a página recebe cada valor pelo `id` do campo, como o ERP faz. A caixa no rodapé do menu mostra o mesmo filtro em forma de `--param`.
 
-Os campos vêm do XML do componente:
+- **Ao salvar um arquivo do dashboard**, o pacote é refeito e o componente recarrega com os mesmos filtros. Se o pacote não passar na verificação, o motivo aparece em vermelho no menu.
+- `npm run emular -- fiscal` faz o mesmo com um `.zip` já gerado, sem vigiar os arquivos.
+- Para não abrir o navegador: `--sem-navegador`.
+
+Os campos vêm do XML do componente, nesta ordem:
 
 | De onde | Como |
 |---|---|
-| Do ERP | `npm run emular -- fiscal --componente 188` (188 = número do componente no Construtor). Lê o XML pela API, só leitura, e salva em `dashboards/fiscal/componente.xml`; nas próximas vezes não precisa do `--componente` |
-| Colado à mão | crie `dashboards/fiscal/componente.xml` com o XML do Construtor |
+| Do ERP, sozinho | o kit procura o componente que usa a mesma entrada (`entryPoint`). Se houver vários, desempata pelo título da página. Achou: grava `"componente": 188` no `dashboard.json` e lê o XML do ERP a cada execução (só leitura), para o menu seguir o ERP. A cópia fica em `componente.xml`, usada se o ERP não responder |
+| Do ERP, informado | `npm run dev -- fiscal --componente 188` (188 = número do componente no Construtor), quando o kit avisar que achou vários ou nenhum |
+| Colado à mão | crie `dashboards/fiscal/componente.xml` com o XML do Construtor (sem `"componente"` no `dashboard.json`) |
 | Sem XML | o menu mostra os nomes que o JSP lê, sem os rótulos |
 
 Cada tipo de campo do XML vira um controle do menu:

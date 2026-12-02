@@ -25,7 +25,7 @@ O emulador imita o servidor do ERP: página em `/mge/html5component.mge?entryPoi
 Ele também executa o que o ERP executaria no servidor:
 
 - **JSP:** `<snk:query>` (com dados reais), JSTL `c:` (`out`, `set`, `remove`, `if`, `choose/when/otherwise`, `forEach`, `forTokens`, `catch`, `url`), expressões `${...}` e o trecho Java comum `<% if (request.getAttribute("X") != null) { out.print("..."); } %>`. Um erro de consulta fora de `<c:catch>` dá **500**, como no ERP, com a mensagem na página e no terminal.
-- **Menu lateral:** `http://127.0.0.1:5299/` mostra os filtros do componente (do `componente.xml` ou de `--componente 188`) ao lado da página, como no ERP ([como usar](publicar-no-erp.md#testar-na-sua-máquina)).
+- **Menu lateral:** `http://127.0.0.1:5299/` (abre sozinho) mostra os filtros do componente, lidos do ERP, ao lado da página, como no ERP ([como usar](publicar-no-erp.md#testar-na-sua-máquina)).
 - **Parâmetros do componente:** `${CODUSU_LOG}`, `${BASE_FOLDER}` e os parâmetros que você passar, usados como `${X}`, `:X` e `request.getAttribute("X")` (período: `:X.INI`/`:X.FIN`):
 
   ```

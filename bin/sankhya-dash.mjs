@@ -21,7 +21,9 @@ Uso (na raiz do projeto):  npm run COMANDO -- NOME [--opções]
 
   novo NOME [--stack vite|jsp|html]     cria dashboards/NOME/ a partir de um modelo (padrão: vite)
   dev NOME                              vite/html: preview ao vivo com dados reais
-                                        jsp: gera o pacote e abre no emulador [--param X=valor ...]
+                                        jsp: gera o pacote, abre o emulador no navegador (menu lateral do
+                                        componente) e refaz ao salvar [--param X=valor ...] [--componente N]
+                                        [--sem-navegador]
   build NOME [--sem-moldura[=tudo]]     gera dist-sankhya/NOME.zip, verificado, pronto para o ERP
                                         --sem-moldura: esconde filtros laterais e barra de ícones (=tudo: e o menu do gráfico)
   diagnostico [NOME]                    gera um .zip de testes para descobrir por que um componente não abre
@@ -72,7 +74,7 @@ const { posicionais, opcoes } = lerArgs(resto);
 
 // Sem o "--" depois do comando (ou no PowerShell, que o remove ao chamar o npm.ps1), o npm fica com as
 // opções (--stack, --param...) e entrega ao kit só os valores. O npm as deixa em npm_config_<opção>.
-const OPCOES_DO_KIT = ['stack', 'param', 'porta', 'entrada', 'sem-moldura', 'consertar', 'componente'];
+const OPCOES_DO_KIT = ['stack', 'param', 'porta', 'entrada', 'sem-moldura', 'consertar', 'componente', 'sem-navegador'];
 const engolidas = OPCOES_DO_KIT.filter((o) => process.env[`npm_config_${o.replace(/-/g, '_')}`] !== undefined && !(o in opcoes));
 if (engolidas.length) {
   console.error(

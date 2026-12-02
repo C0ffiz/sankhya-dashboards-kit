@@ -59,14 +59,11 @@ npm run emular -- vendas
 # cria dashboards/fiscal/ com painel.jsp
 npm run novo -- fiscal --stack jsp
 
-# gera o .zip e abre no emulador com dados reais, com o menu lateral de filtros (depois de editar: Ctrl+C e rode de novo)
+# gera o .zip e abre o navegador com o menu lateral do componente do ERP e dados reais; ao salvar, atualiza sozinho
 npm run dev -- fiscal
 
-# na primeira vez: traz o menu lateral do componente 188 do ERP (salva dashboards/fiscal/componente.xml)
+# só se o kit avisar que não achou o componente no ERP: informe o número dele uma vez
 npm run dev -- fiscal --componente 188
-
-# o mesmo filtro pela linha de comando (o nome é o id do campo no menu lateral)
-npm run dev -- fiscal --param CODEMP=2 --param PERIODO.INI=01/10/2026 --param PERIODO.FIN=31/10/2026
 
 # gera dist-sankhya/fiscal.zip para o ERP
 npm run build -- fiscal

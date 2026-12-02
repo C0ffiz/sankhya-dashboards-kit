@@ -21,6 +21,17 @@ Versionamento semântico. Projetos que usam o kit como dependência: veja [docs/
 - O terminal lista o menu com os rótulos (`P_X (Empresas)`), e o aviso de `--param` não usado sugere esses nomes.
 - `componente.xml` fica fora do `.zip`. O build confere se o `entryPoint` do XML bate com a entrada do pacote.
 
+### Novo: um comando para a stack jsp
+
+- `npm run dev -- fiscal` faz tudo:
+  - gera o pacote;
+  - acha no ERP o componente que usa a mesma entrada (`entryPoint`; se houver vários, desempata pelo título da página);
+  - grava `"componente": N` no `dashboard.json` e lê o XML do ERP a cada execução, com cópia em `componente.xml`;
+  - abre o navegador no menu lateral.
+- Ao salvar um arquivo do dashboard, o pacote é refeito (inclusive o `build` do `dashboard.json`) e o componente recarrega com os mesmos filtros. Se o pacote não passar na verificação, o motivo aparece no menu.
+- `--componente N` só é preciso quando o kit avisa que achou vários componentes ou nenhum.
+- `emular` também abre o navegador. `--sem-navegador` (ou `SEM_NAVEGADOR=1`, como no Vite) desliga.
+
 ## 2.6.1 — 2026-12-02
 
 ### Documentação

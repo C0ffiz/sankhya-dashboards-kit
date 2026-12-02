@@ -46,6 +46,14 @@ test('paginaMenuLateral: rótulos escapados, ids visíveis e valores iniciais (d
   assert.doesNotMatch(html, /<teste>/);
 });
 
+test('paginaMenuLateral: o script da página é JavaScript válido (todos os tipos de campo)', () => {
+  const { parametros } = lerComponente(XML);
+  const html = paginaMenuLateral({ parametros, valores: {}, enderecoComponente: '/mge/x', comando: 'npm run dev -- fiscal', origem: 'o', versao: 3, versaoMenu: 2 });
+  const script = html.split('<script>')[1].split('</script>')[0];
+  assert.doesNotThrow(() => new Function(script));
+  assert.match(script, /var versao = 3, versaoMenu = 2;/);
+});
+
 test('baixarComponente: lê TSIGDG.CONFIG em pedaços e recusa número inválido', async () => {
   const xml = 'x'.repeat(4500);
   const recebidos = [];
