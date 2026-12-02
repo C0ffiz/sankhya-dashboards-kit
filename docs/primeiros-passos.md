@@ -86,3 +86,48 @@ Se a sua rede exige proxy (variável `HTTPS_PROXY` definida), o kit liga sozinho
 | Erro do Oracle (ex.: `ORA-00942`) | O SQL chegou ao ERP: corrija a consulta ou a permissão do usuário da API. |
 
 Problemas **dentro do ERP** (componente não abre, sem dados): [Debug e logs](debug-e-logs.md).
+
+## 8. Atualizar o kit
+
+Os comandos são iguais no Windows (PowerShell ou Prompt de Comando), no macOS e no Linux. Rode na pasta do kit clonado.
+
+**Caso normal** (sem alterações locais):
+
+```
+git checkout main
+git pull
+npm install
+```
+
+O `npm install` só é necessário quando o `package.json` mudou, mas não atrapalha rodar sempre.
+
+**Ver o que vem antes de aplicar:**
+
+```
+# baixa as novidades sem mexer nos seus arquivos
+git fetch
+
+# lista os commits que o GitHub tem e você ainda não
+git log --oneline main..origin/main
+```
+
+**Com alterações locais** (o `git status` lista arquivos modificados):
+
+```
+# guarda as alterações de lado
+git stash
+
+# atualiza
+git pull
+
+# devolve as alterações por cima da versão nova
+git stash pop
+```
+
+**Conflito** (o `git pull` ou o `git stash pop` avisa):
+1. O `git status` lista os arquivos em conflito.
+2. Em cada um, escolha entre o seu trecho e o que veio do GitHub, entre as marcas `<<<<<<<` e `>>>>>>>`.
+3. Rode `git add` em cada arquivo resolvido.
+4. Depois de um `git pull`, finalize com `git commit`.
+
+**Kit como dependência de outro projeto:** não use `git pull`, porque o kit fica em `node_modules`. Na raiz do projeto, rode `npm install github:C0ffiz/sankhya-dashboards-kit#v2.7.0` com a versão desejada ([detalhes](usar-como-dependencia.md#atualizar-o-kit-no-projeto)). O [CHANGELOG](../CHANGELOG.md) diz o que mudou em cada versão.

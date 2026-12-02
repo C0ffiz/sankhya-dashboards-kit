@@ -2,6 +2,14 @@
 
 Versionamento semântico. Projetos que usam o kit como dependência: veja [docs/usar-como-dependencia.md](docs/usar-como-dependencia.md).
 
+## 2.7.1 — 2026-12-02
+
+### Documentação
+
+- README: seção "Atualizar" (kit clonado: `git pull` + `npm install`; kit como dependência: `npm install ...#versão`).
+- `docs/primeiros-passos.md`, seção 8: ver o que vem antes de aplicar, atualizar com alterações locais (`git stash`) e resolver conflito.
+- `docs/usar-como-dependencia.md`: exemplos com a `v2.7.0`.
+
 ## 2.7.0 — 2026-12-02
 
 ### Novo: menu lateral de filtros no emulador

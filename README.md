@@ -23,6 +23,20 @@ Copy-Item .env.example .env
 copy .env.example .env
 ```
 
+## Atualizar
+
+```
+# kit clonado: baixa a versão nova da main
+git checkout main
+git pull
+npm install
+
+# kit como dependência de outro projeto (na raiz do projeto): troque v2.7.0 pela versão desejada
+npm install github:C0ffiz/sankhya-dashboards-kit#v2.7.0
+```
+
+Tem alterações locais ou deu conflito? [Atualizar o kit](docs/primeiros-passos.md#8-atualizar-o-kit).
+
 ## Como ler os comandos
 
 ```

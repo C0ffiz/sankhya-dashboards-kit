@@ -34,7 +34,7 @@ Nada da empresa (nomes, dados, endereços do ERP) entra no kit.
     "diagnostico": "sankhya-dash diagnostico"
   },
   "devDependencies": {
-    "sankhya-dashboards-kit": "github:C0ffiz/sankhya-dashboards-kit#v2.6.0",
+    "sankhya-dashboards-kit": "github:C0ffiz/sankhya-dashboards-kit#v2.7.0",
     "tailwindcss": "^4.3.5"
   },
   "dependencies": {
@@ -43,7 +43,7 @@ Nada da empresa (nomes, dados, endereços do ERP) entra no kit.
 }
 ```
 
-- **Fixe a versão** (`#v2.6.0` é uma tag do kit). Sem a tag, o projeto pega o que estiver na `main` naquele dia, e um `npm install` em outra máquina pode trazer outra versão.
+- **Fixe a versão** (`#v2.7.0` é uma tag do kit). Sem a tag, o projeto pega o que estiver na `main` naquele dia, e um `npm install` em outra máquina pode trazer outra versão.
 - `tailwindcss` fica também no projeto porque o CSS dos dashboards (`@import "tailwindcss"`) é resolvido a partir da pasta do projeto.
 - O `.env`, a pasta `dashboards/` e o `.gitignore` (com `.env`, `node_modules/`, `dist-sankhya/`) ficam na raiz do projeto, e os comandos rodam de lá, iguais aos do [README](../README.md#como-ler-os-comandos): `npm run dev -- vendas`.
 - Nos dashboards, importe do kit com `sankhya-kit/...`:
@@ -63,11 +63,11 @@ git config --global url."https://github.com/".insteadOf ssh://git@github.com/
 ## Atualizar o kit no projeto
 
 ```
-npm install github:C0ffiz/sankhya-dashboards-kit#v2.6.0
+npm install github:C0ffiz/sankhya-dashboards-kit#v2.7.0
 npm run build -- vendas
 ```
 
-Troque `v2.6.0` pela versão desejada (as tags estão no GitHub do kit) e rode o `build` de cada dashboard do projeto, para conferir que tudo continua gerando.
+Troque `v2.7.0` pela versão desejada (as tags estão no GitHub do kit) e rode o `build` de cada dashboard do projeto, para conferir que tudo continua gerando.
 
 Confirme o `package.json` e o `package-lock.json` atualizados. O [CHANGELOG](../CHANGELOG.md) do kit diz o que mudou e se algo exige ajuste nos dashboards.
 
@@ -85,7 +85,7 @@ Encontrou um problema que vale para qualquer dashboard (empacotamento, ERP, prox
    (`a1b2c3d` é o exemplo: use o código do commit da branch.)
 
    Ou, com os dois repositórios lado a lado na mesma máquina: `npm install ../sankhya-dashboards-kit`.
-3. Depois do merge na `main` do kit: crie a tag da versão (`v2.1.0`), atualize o `version` do `package.json` do kit e atualize o projeto para a tag.
+3. Depois do merge na `main` do kit: crie a tag da versão (ex.: `v2.8.0`), atualize o `version` do `package.json` do kit e atualize o projeto para a tag.
 
 Nunca edite `node_modules/sankhya-dashboards-kit`: a alteração some no próximo `npm install`.
 
