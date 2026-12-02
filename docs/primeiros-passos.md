@@ -1,6 +1,6 @@
 # Primeiros passos
 
-O resumo da instalação está no [README](../README.md#1-instalar-uma-vez). Aqui estão os detalhes: o que vai no `.env`, as diferenças entre Windows, macOS e Linux, e o que fazer quando algo falha.
+Os comandos de instalação estão no [README](../README.md#instalar). Aqui estão os detalhes: o que vai no `.env`, as diferenças entre Windows, macOS e Linux, e o que fazer quando algo falha.
 
 ## 1. Pré-requisitos
 
@@ -81,7 +81,7 @@ Se a sua rede exige proxy (variável `HTTPS_PROXY` definida), o kit liga sozinho
 | `O npm ficou com --stack ... e não repassou ao kit` | Faltou o `--` depois do comando, ou o PowerShell o removeu. Veja a tabela da seção 5. |
 | `"<vendas>" é o modelo da documentação` | Digite o nome sem `<` `>`: `npm run dev -- vendas`. |
 | `Dashboard "x" não encontrado` | O nome não é o de uma pasta em `dashboards/`. A mensagem lista os disponíveis. |
-| `a pasta dashboards/x/ existe, mas não tem dashboard.json` | Crie o `dashboard.json` ([como](../README.md#5-a-pasta-do-dashboard-e-o-dashboardjson)). |
+| `a pasta dashboards/x/ existe, mas não tem dashboard.json` | Crie o `dashboard.json` ([como](stacks.md#trazer-um-arquivo-que-já-existe)). |
 | `Não foi possível usar a porta ...` | A porta fixada em `PORTA_PROXY` (ou `--porta`) está em uso. Tire a variável: o kit escolhe uma livre. |
 | Erro do Oracle (ex.: `ORA-00942`) | O SQL chegou ao ERP: corrija a consulta ou a permissão do usuário da API. |
 

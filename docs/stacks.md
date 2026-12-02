@@ -1,6 +1,6 @@
 # Stacks
 
-Cada dashboard diz a sua stack no `dashboard.json`. Empacotamento, verificação, diagnóstico e emulador são os mesmos para todas. O passo a passo de cada uma (criar, ver com dados reais, gerar, publicar) está no [README](../README.md#4-passo-a-passo-por-stack); aqui estão os detalhes.
+Cada dashboard diz a sua stack no `dashboard.json`. Empacotamento, verificação, diagnóstico e emulador são os mesmos para todas. Os comandos de cada uma estão no [README](../README.md#comandos); aqui estão os detalhes.
 
 | | `vite` (padrão) | `html` | `jsp` |
 |---|---|---|---|
@@ -30,12 +30,41 @@ Cada dashboard diz a sua stack no `dashboard.json`. Empacotamento, verificação
 | Campo | Stacks | Padrão | O que é |
 |---|---|---|---|
 | `stack` | todas | `vite` | `vite`, `html` ou `jsp`. Sem `dashboard.json`, uma pasta com `index.html` é `vite`. |
-| `entrada` | todas | `painel.jsp` | Nome do arquivo de entrada no `.zip`: é o `entryPoint` do XML do componente. **Nunca `index.jsp`** (o ERP responde "Internal Server Error"). Na stack jsp, é o nome do seu arquivo `.jsp`: se renomear o arquivo, mude aqui também ([como](../README.md#trocar-o-nome-da-entrada-paineljsp)). |
+| `entrada` | todas | `painel.jsp` | Nome do arquivo de entrada no `.zip`: é o `entryPoint` do XML do componente. **Nunca `index.jsp`** (o ERP responde "Internal Server Error"). Na stack jsp, é o nome do seu arquivo `.jsp`: se renomear o arquivo, mude aqui também ([como](#trocar-o-nome-da-entrada)). |
 | `build` | html, jsp | — | Comando que gera os arquivos antes de empacotar, rodado na pasta do dashboard. |
 | `dev` | html | — | Comando do servidor de desenvolvimento da sua stack, rodado junto com o proxy do kit. |
 | `pasta` | html, jsp | `dist` (html), `.` (jsp) | Pasta, relativa ao dashboard, com os arquivos a empacotar. |
 | `ignorar` | html, jsp | — | Arquivos/pastas que ficam fora do `.zip`. Já ficam fora sempre: `dashboard.json`, `parametros.json`, `README.md`, `node_modules`, ocultos. |
 | `jx` | vite, html | `true` | Incluir o SankhyaJX no pacote (`assets/jx.min.js`). |
+
+### O que o `npm run novo` cria
+
+Só copia um modelo para `dashboards/<pasta>/`; dá para criar a pasta à mão. O nome da pasta é o que vai nos comandos (`dashboards/fiscal/` → `npm run dev -- fiscal`).
+
+| Stack | Arquivos |
+|---|---|
+| vite | `dashboard.json`, `index.html`, `main.js`, `style.css`, `parametros.json` |
+| jsp | `dashboard.json`, `painel.jsp`, `estilo.css` |
+| html | `dashboard.json`, `README.md` (o que preencher) |
+
+### Trocar o nome da entrada
+
+- **Stack jsp:** renomeie o arquivo **e** mude `"entrada"` para o mesmo nome (ex.: `fiscal.jsp` e `"entrada": "fiscal.jsp"`). Se mudar só um, o build diz qual está faltando.
+- **Stacks vite e html:** não existe `painel.jsp` na pasta (o build o gera do `index.html`): mude só `"entrada"`.
+- Use o mesmo nome no `entryPoint` do XML do componente. O build mostra o XML pronto.
+
+### Trazer um arquivo que já existe
+
+Para um JSP feito fora do kit, não precisa do `novo`:
+
+1. Crie a pasta `dashboards/fiscal/` e coloque o `.jsp` (e os arquivos que ele carrega).
+2. Crie `dashboards/fiscal/dashboard.json` com o nome do arquivo:
+   ```json
+   { "stack": "jsp", "entrada": "dashboard.jsp" }
+   ```
+3. Rode `npm run dev -- fiscal`.
+
+Sem `dashboard.json`, a pasta só é reconhecida se tiver `index.html` (e vira stack `vite`). JSP gerado por script: veja `build` e `pasta` na [stack jsp](#stack-jsp).
 
 ## Stack `vite`
 
@@ -73,7 +102,7 @@ Você escreve (ou gera) o JSP, e o servidor do ERP o executa. Exemplo completo e
 ```
 
 - **Arquivos do pacote** sempre por `${BASE_FOLDER}<arquivo>` (já termina em `/`).
-- **Parâmetros do XML do componente:** `${ID}` no EL e `:ID` dentro do `<snk:query>`. Período (`datePeriod`): `:ID.INI` e `:ID.FIN`. Na sua máquina: `npm run dev -- fiscal --param ID=valor`, com o **mesmo** `ID` do código ([seção 6 do README](../README.md#6-parâmetros-do-componente-empresa-período)).
+- **Parâmetros do XML do componente:** `${ID}` no EL e `:ID` dentro do `<snk:query>`. Período (`datePeriod`): `:ID.INI` e `:ID.FIN`. Na sua máquina: `npm run dev -- fiscal --param ID=valor`, com o **mesmo** `ID` do código ([parâmetros](publicar-no-erp.md#testar-na-sua-máquina)).
 - **Filtro opcional** (parâmetro que pode vir vazio): `<% if (request.getAttribute("ID") != null) { out.print(" AND CAB.CODEMP IN (:ID) "); } %>`. O emulador entende esse trecho.
 - **Erros de SQL:** envolva cada `<snk:query>` em `<c:catch var="...">` e mostre `${erro.message}`. Sem isso, um SQL errado derruba a página inteira com "Internal Server Error".
 - JS e CSS inline são possíveis, mas qualquer `${` no meio deles será interpretado pelo servidor. Prefira arquivos, ou escreva o JS sem `${` (concatenação em vez de template literal).

@@ -45,7 +45,7 @@ Nada da empresa (nomes, dados, endereços do ERP) entra no kit.
 
 - **Fixe a versão** (`#v2.6.0` é uma tag do kit). Sem a tag, o projeto pega o que estiver na `main` naquele dia, e um `npm install` em outra máquina pode trazer outra versão.
 - `tailwindcss` fica também no projeto porque o CSS dos dashboards (`@import "tailwindcss"`) é resolvido a partir da pasta do projeto.
-- O `.env`, a pasta `dashboards/` e o `.gitignore` (com `.env`, `node_modules/`, `dist-sankhya/`) ficam na raiz do projeto, e os comandos rodam de lá, iguais aos do [README](../README.md#2-como-digitar-os-comandos): `npm run dev -- vendas`.
+- O `.env`, a pasta `dashboards/` e o `.gitignore` (com `.env`, `node_modules/`, `dist-sankhya/`) ficam na raiz do projeto, e os comandos rodam de lá, iguais aos do [README](../README.md#como-ler-os-comandos): `npm run dev -- vendas`.
 - Nos dashboards, importe do kit com `sankhya-kit/...`:
 
   ```js

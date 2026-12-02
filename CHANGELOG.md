@@ -2,6 +2,15 @@
 
 Versionamento semântico. Projetos que usam o kit como dependência: veja [docs/usar-como-dependencia.md](docs/usar-como-dependencia.md).
 
+## 2.6.1 — 2026-12-02
+
+### Documentação
+
+- `README.md` enxuto: só os comandos de instalação e de cada stack, com um comentário por comando, e links para `docs/`.
+- O que saiu do README foi para `docs/`:
+  - `docs/stacks.md`: o que o `novo` cria, trocar o nome da entrada, trazer um arquivo que já existe;
+  - `docs/publicar-no-erp.md#testar-na-sua-máquina`: parâmetros na sua máquina e o aviso do emulador.
+
 ## 2.6.0 — 2026-12-02
 
 ### Documentação reescrita

@@ -1,6 +1,6 @@
 # Criar um dashboard (stack vite)
 
-A stack `vite` é a padrão: você desenvolve com preview ao vivo e dados reais do ERP, e o build gera o `.zip`. Os comandos (criar, ver, gerar, publicar) estão no [passo a passo do README](../README.md#stack-vite). Aqui está o que vai **dentro** do dashboard. Para outras ferramentas ou SQL no servidor, veja [Stacks](stacks.md).
+A stack `vite` é a padrão: você desenvolve com preview ao vivo e dados reais do ERP, e o build gera o `.zip`. Os comandos (criar, ver, gerar, publicar) estão no [README](../README.md#comandos). Aqui está o que vai **dentro** do dashboard. Para outras ferramentas ou SQL no servidor, veja [Stacks](stacks.md).
 
 Nos exemplos, `vendas` é o nome da pasta `dashboards/vendas/`: troque pelo seu.
 

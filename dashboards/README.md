@@ -12,4 +12,4 @@ Para criar, rode na raiz do projeto (troque `vendas` pelo nome que quiser):
 
 Ou crie a pasta à mão, com um `dashboard.json` (`{ "stack": "jsp", "entrada": "painel.jsp" }`).
 
-Passo a passo de cada stack e o que é o `dashboard.json`: [README do kit](../README.md#4-passo-a-passo-por-stack).
+Comandos de cada stack: [README](../README.md#comandos). O que é o `dashboard.json`: [Stacks](../docs/stacks.md#dashboardjson).
