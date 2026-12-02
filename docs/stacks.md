@@ -7,7 +7,7 @@ Cada dashboard diz a sua stack no `dashboard.json`. Empacotamento, verificação
 | Para quê | Dashboards novos: JS + Tailwind + ECharts | Dashboard feito com outra ferramenta (React, Vue, Svelte, gerador próprio) | Quando o SQL precisa rodar no servidor, ou o painel já é um JSP |
 | Onde roda o SQL | Navegador, com a sessão do usuário (`DbExplorerSP`) | Navegador (como no vite) ou como a sua stack fizer | **Servidor** (`<snk:query>`): o navegador recebe só o resultado |
 | Permissão do usuário logado | Precisa poder consultar pelo navegador (teste T4) | Igual ao vite | Não depende disso |
-| Ver com dados reais (`npm run dev`) | Preview ao vivo, recarrega ao salvar | O servidor de dev da sua stack + proxy do kit | Gera o pacote e abre no emulador (sem recarga: `Ctrl+C` e rode de novo) |
+| Ver com dados reais (`npm run dev`) | Preview ao vivo, recarrega ao salvar | O servidor de dev da sua stack + proxy do kit | Gera o pacote e abre o navegador com o menu lateral do componente; atualiza ao salvar |
 | Entrada no ERP | `painel.jsp`, gerado do `index.html` | `painel.jsp`, gerado do `index.html` da sua build | O seu `.jsp` |
 | Criar | `npm run novo -- vendas` | `npm run novo -- painel-react --stack html` | `npm run novo -- fiscal --stack jsp` |
 
@@ -34,8 +34,9 @@ Cada dashboard diz a sua stack no `dashboard.json`. Empacotamento, verificação
 | `build` | html, jsp | — | Comando que gera os arquivos antes de empacotar, rodado na pasta do dashboard. |
 | `dev` | html | — | Comando do servidor de desenvolvimento da sua stack, rodado junto com o proxy do kit. |
 | `pasta` | html, jsp | `dist` (html), `.` (jsp) | Pasta, relativa ao dashboard, com os arquivos a empacotar. |
-| `ignorar` | html, jsp | — | Arquivos/pastas que ficam fora do `.zip`. Já ficam fora sempre: `dashboard.json`, `parametros.json`, `README.md`, `node_modules`, ocultos. |
+| `ignorar` | html, jsp | — | Arquivos/pastas que ficam fora do `.zip`. Já ficam fora sempre: `dashboard.json`, `parametros.json`, `componente.xml`, `README.md`, `node_modules`, ocultos. |
 | `jx` | vite, html | `true` | Incluir o SankhyaJX no pacote (`assets/jx.min.js`). |
+| `componente` | todas | — | Número do componente no ERP (Construtor de Componentes de BI). O `dev`/`emular` preenche sozinho quando acha o componente pela entrada; com ele, o menu lateral do emulador é lido do ERP a cada execução. |
 
 ### O que o `npm run novo` cria
 
@@ -45,6 +46,8 @@ Só copia um modelo para `dashboards/<pasta>/`; dá para criar a pasta à mão. 
 |---|---|
 | vite | `dashboard.json`, `index.html`, `main.js`, `style.css`, `parametros.json` |
 | jsp | `dashboard.json`, `painel.jsp`, `estilo.css` |
+
+Opcional, em qualquer stack: `componente.xml`, o XML do componente copiado do Construtor de Componentes de BI (ou trazido do ERP pelo `npm run dev`, sozinho ou com `--componente 188`). O emulador desenha com ele o menu lateral de filtros, e o build confere o `entryPoint`. Fica fora do `.zip`.
 | html | `dashboard.json`, `README.md` (o que preencher) |
 
 ### Trocar o nome da entrada

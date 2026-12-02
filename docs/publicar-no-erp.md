@@ -64,7 +64,30 @@ Como chegam ao JSP: cada `<parameter id="X">` vira **atributo da requisição** 
 
 ### Testar na sua máquina
 
-O nome do parâmetro é o **`id` do XML**, que é o nome que o código usa. Passe o valor com esse mesmo nome:
+**Pelo menu lateral (como no ERP).** `npm run dev -- fiscal` (stack jsp) gera o pacote e abre o navegador em `http://127.0.0.1:5299/`, com os filtros à esquerda e o componente à direita. Escolha os valores e clique em **Aplicar**: a página recebe cada valor pelo `id` do campo, como o ERP faz. A caixa no rodapé do menu mostra o mesmo filtro em forma de `--param`.
+
+- **Ao salvar um arquivo do dashboard**, o pacote é refeito e o componente recarrega com os mesmos filtros. Se o pacote não passar na verificação, o motivo aparece em vermelho no menu.
+- `npm run emular -- fiscal` faz o mesmo com um `.zip` já gerado, sem vigiar os arquivos.
+- Para não abrir o navegador: `--sem-navegador`.
+
+Os campos vêm do XML do componente, nesta ordem:
+
+| De onde | Como |
+|---|---|
+| Do ERP, sozinho | o kit procura o componente que usa a mesma entrada (`entryPoint`). Se houver vários, desempata pelo título da página. Achou: grava `"componente": 188` no `dashboard.json` e lê o XML do ERP a cada execução (só leitura), para o menu seguir o ERP. A cópia fica em `componente.xml`, usada se o ERP não responder |
+| Do ERP, informado | `npm run dev -- fiscal --componente 188` (188 = número do componente no Construtor), quando o kit avisar que achou vários ou nenhum |
+| Colado à mão | crie `dashboards/fiscal/componente.xml` com o XML do Construtor (sem `"componente"` no `dashboard.json`) |
+| Sem XML | o menu mostra os nomes que o JSP lê, sem os rótulos |
+
+Cada tipo de campo do XML vira um controle do menu:
+
+- período (`datePeriod`): duas datas, enviadas como `ID.INI` e `ID.FIN`;
+- lista (`multiList` com `<expression type="SQL">`): caixas de seleção com as opções do próprio SELECT, rodado só para leitura;
+- número e cadastro (`integer`, `entity:...`): campo numérico.
+
+Com o menu, valem só os valores do menu: o que não for preenchido não chega à página, como no ERP.
+
+**Pela linha de comando.** O nome do parâmetro é o **`id` do XML** (não o rótulo que aparece no menu), que é o nome que o código usa. Passe o valor com esse mesmo nome:
 
 | O dashboard lê | Exemplo no código | Na sua máquina |
 |---|---|---|
