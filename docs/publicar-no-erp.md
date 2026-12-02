@@ -64,7 +64,25 @@ Como chegam ao JSP: cada `<parameter id="X">` vira **atributo da requisição** 
 
 ### Testar na sua máquina
 
-O nome do parâmetro é o **`id` do XML**, que é o nome que o código usa. Passe o valor com esse mesmo nome:
+**Pelo menu lateral (como no ERP).** O `npm run emular` (e o `npm run dev` da stack jsp) abre `http://127.0.0.1:5299/` com os filtros à esquerda e o componente à direita. Escolha os valores e clique em **Aplicar**: a página recebe cada valor pelo `id` do campo, como o ERP faz. A caixa no rodapé do menu mostra o mesmo filtro em forma de `--param`.
+
+Os campos vêm do XML do componente:
+
+| De onde | Como |
+|---|---|
+| Do ERP | `npm run emular -- fiscal --componente 188` (188 = número do componente no Construtor). Lê o XML pela API, só leitura, e salva em `dashboards/fiscal/componente.xml`; nas próximas vezes não precisa do `--componente` |
+| Colado à mão | crie `dashboards/fiscal/componente.xml` com o XML do Construtor |
+| Sem XML | o menu mostra os nomes que o JSP lê, sem os rótulos |
+
+Cada tipo de campo do XML vira um controle do menu:
+
+- período (`datePeriod`): duas datas, enviadas como `ID.INI` e `ID.FIN`;
+- lista (`multiList` com `<expression type="SQL">`): caixas de seleção com as opções do próprio SELECT, rodado só para leitura;
+- número e cadastro (`integer`, `entity:...`): campo numérico.
+
+Com o menu, valem só os valores do menu: o que não for preenchido não chega à página, como no ERP.
+
+**Pela linha de comando.** O nome do parâmetro é o **`id` do XML** (não o rótulo que aparece no menu), que é o nome que o código usa. Passe o valor com esse mesmo nome:
 
 | O dashboard lê | Exemplo no código | Na sua máquina |
 |---|---|---|

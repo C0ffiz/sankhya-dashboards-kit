@@ -34,7 +34,7 @@ Cada dashboard diz a sua stack no `dashboard.json`. Empacotamento, verificação
 | `build` | html, jsp | — | Comando que gera os arquivos antes de empacotar, rodado na pasta do dashboard. |
 | `dev` | html | — | Comando do servidor de desenvolvimento da sua stack, rodado junto com o proxy do kit. |
 | `pasta` | html, jsp | `dist` (html), `.` (jsp) | Pasta, relativa ao dashboard, com os arquivos a empacotar. |
-| `ignorar` | html, jsp | — | Arquivos/pastas que ficam fora do `.zip`. Já ficam fora sempre: `dashboard.json`, `parametros.json`, `README.md`, `node_modules`, ocultos. |
+| `ignorar` | html, jsp | — | Arquivos/pastas que ficam fora do `.zip`. Já ficam fora sempre: `dashboard.json`, `parametros.json`, `componente.xml`, `README.md`, `node_modules`, ocultos. |
 | `jx` | vite, html | `true` | Incluir o SankhyaJX no pacote (`assets/jx.min.js`). |
 
 ### O que o `npm run novo` cria
@@ -45,6 +45,8 @@ Só copia um modelo para `dashboards/<pasta>/`; dá para criar a pasta à mão. 
 |---|---|
 | vite | `dashboard.json`, `index.html`, `main.js`, `style.css`, `parametros.json` |
 | jsp | `dashboard.json`, `painel.jsp`, `estilo.css` |
+
+Opcional, em qualquer stack: `componente.xml`, o XML do componente copiado do Construtor de Componentes de BI (ou baixado com `npm run emular -- fiscal --componente 188`). O emulador desenha com ele o menu lateral de filtros, e o build confere o `entryPoint`. Fica fora do `.zip`.
 | html | `dashboard.json`, `README.md` (o que preencher) |
 
 ### Trocar o nome da entrada

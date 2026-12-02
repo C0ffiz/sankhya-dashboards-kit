@@ -59,14 +59,20 @@ npm run emular -- vendas
 # cria dashboards/fiscal/ com painel.jsp
 npm run novo -- fiscal --stack jsp
 
-# gera o .zip e abre no emulador com dados reais (depois de editar: Ctrl+C e rode de novo)
+# gera o .zip e abre no emulador com dados reais, com o menu lateral de filtros (depois de editar: Ctrl+C e rode de novo)
+npm run dev -- fiscal
+
+# na primeira vez: traz o menu lateral do componente 188 do ERP (salva dashboards/fiscal/componente.xml)
+npm run dev -- fiscal --componente 188
+
+# o mesmo filtro pela linha de comando (o nome é o id do campo no menu lateral)
 npm run dev -- fiscal --param CODEMP=2 --param PERIODO.INI=01/10/2026 --param PERIODO.FIN=31/10/2026
 
 # gera dist-sankhya/fiscal.zip para o ERP
 npm run build -- fiscal
 ```
 
-O nome do `--param` é o que o JSP usa (`:CODEMP` → `CODEMP`): [parâmetros](docs/publicar-no-erp.md#testar-na-sua-máquina). Já tem um `.jsp`? [Trazer um arquivo que já existe](docs/stacks.md#trazer-um-arquivo-que-já-existe).
+Menu lateral e nomes dos parâmetros: [testar na sua máquina](docs/publicar-no-erp.md#testar-na-sua-máquina). Já tem um `.jsp`? [Trazer um arquivo que já existe](docs/stacks.md#trazer-um-arquivo-que-já-existe).
 
 ### html (outra ferramenta: React, Vue...)
 

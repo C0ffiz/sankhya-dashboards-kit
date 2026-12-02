@@ -28,6 +28,7 @@ Uso (na raiz do projeto):  npm run COMANDO -- NOME [--opções]
   verificar NOME|arquivo.zip            confere um .zip (inclusive de outra stack) [--consertar] [--entrada x.jsp]
   emular NOME|arquivo.zip               serve o .zip como o ERP serve, com dados reais (inclusive <snk:query>)
                                         [--param X=valor ...] (X = id do parâmetro no XML) [--porta 5299]
+                                        [--componente N]: menu lateral do componente N do ERP (salva componente.xml)
   proxy [--porta 8787]                  sobe só o proxy local (stacks com servidor de dev próprio)
 
 Documentação: README.md e docs/ do sankhya-dashboards-kit.
@@ -71,7 +72,7 @@ const { posicionais, opcoes } = lerArgs(resto);
 
 // Sem o "--" depois do comando (ou no PowerShell, que o remove ao chamar o npm.ps1), o npm fica com as
 // opções (--stack, --param...) e entrega ao kit só os valores. O npm as deixa em npm_config_<opção>.
-const OPCOES_DO_KIT = ['stack', 'param', 'porta', 'entrada', 'sem-moldura', 'consertar'];
+const OPCOES_DO_KIT = ['stack', 'param', 'porta', 'entrada', 'sem-moldura', 'consertar', 'componente'];
 const engolidas = OPCOES_DO_KIT.filter((o) => process.env[`npm_config_${o.replace(/-/g, '_')}`] !== undefined && !(o in opcoes));
 if (engolidas.length) {
   console.error(

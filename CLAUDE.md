@@ -10,6 +10,7 @@ Kit (público) para criar, empacotar, emular e depurar dashboards HTML5 do Const
 - `lib/pacote.mjs`: monta o `.zip` (entradas de pasta + permissões Unix) e `verificarEntradas` (usado pelo build, `verificar` e `emular`).
 - `lib/comandos/*.mjs`: um arquivo por comando. `emular.mjs` imita o `html5component.mge`.
 - `lib/el.mjs` e `lib/jsp-emulado.mjs`: avaliador de `${...}` (sem `eval`) e intérprete do subconjunto de JSP usado no emulador (`snk:query`, JSTL `c:`, trecho `request.getAttribute`). Testes: `test/` (`npm test`).
+- `lib/componente.mjs`: XML do componente (`componente.xml` no dashboard ou `--componente N`, que lê `TSIGDG.CONFIG` pela API): parâmetros do menu lateral e a página do emulador com o menu (filtros à esquerda, componente num iframe).
 - `lib/consultas-servidor.mjs`: gera `dados.jsp` (SQL fixo em `<snk:query>`, valores só numéricos) a partir do `consultasServidor` do dashboard; `runtime/dados.js` → `consultarServidor`. Usado pelo build, pelo dev (`/api/dados`) e pelo T6 do diagnóstico.
 - `proxy/`: proxy de desenvolvimento (Node, sem dependências); `criarExecutor()` é usado pelo proxy e pelo emulador.
 - `runtime/`: código que roda no navegador, importado como `sankhya-kit/<arquivo>.js` (alias no Vite).
