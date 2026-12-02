@@ -38,7 +38,7 @@ Ao descobrir um comportamento novo do ERP: registre em `docs/debug-e-logs.md` (e
 
 ## Documentação
 
-O passo a passo de cada stack fica no `README.md`; `docs/` tem os detalhes. Nos exemplos, use um nome concreto (`vendas`, `fiscal`), nunca `<nome>` (no terminal, `<` `>` são redirecionamento), e não ponha comentário na mesma linha do comando (o Prompt de Comando do Windows repassa o `#` como argumento): explique em texto ou tabela. Quando o comando muda entre Windows e macOS/Linux, mostre os dois (`docs/primeiros-passos.md`, seção 5).
+O `README.md` tem só os comandos (instalar e cada stack, um comentário por comando) e links; explicações ficam em `docs/`. Nos exemplos, use um nome concreto (`vendas`, `fiscal`), nunca `<nome>` (no terminal, `<` `>` são redirecionamento), e ponha o comentário do comando na linha de cima (`# ...`), nunca na mesma linha (o Prompt de Comando do Windows repassa o `#` como argumento). Quando o comando muda entre Windows e macOS/Linux, mostre os dois (`docs/primeiros-passos.md`, seção 5).
 
 ## Antes de publicar uma mudança
 

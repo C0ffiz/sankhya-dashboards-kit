@@ -61,7 +61,27 @@ Como chegam ao JSP: cada `<parameter id="X">` vira **atributo da requisição** 
 | EL no JSP (stacks vite/html, via `parametros.json`) | `${X}` → a meta `snk-param` → `lerParametros().X` |
 | `<snk:query>` (stack jsp) | `:X`; período: `:X.INI` e `:X.FIN` |
 | Parâmetro não declarado | chega vazio, sem erro |
-| Na sua máquina, antes de publicar | `npm run emular -- vendas --param CODEMP=1 --param PERIODO.INI=01/10/2026 --param PERIODO.FIN=31/10/2026`, com o **mesmo** `id` do XML. O emulador lista os parâmetros que o pacote lê e avisa quando um `--param` não é usado |
+
+### Testar na sua máquina
+
+O nome do parâmetro é o **`id` do XML**, que é o nome que o código usa. Passe o valor com esse mesmo nome:
+
+| O dashboard lê | Exemplo no código | Na sua máquina |
+|---|---|---|
+| Stack vite | `lerParametros().CODEMP` | `parametros.json` ou a URL do dev: `http://127.0.0.1:5173/?CODEMP=2` |
+| Stack jsp, no SQL | `:CODEMP` | `npm run dev -- fiscal --param CODEMP=2` |
+| Stack jsp, no HTML | `${CODEMP}` ou `request.getAttribute("CODEMP")` | o mesmo `--param` |
+| Período (`datePeriod`) | `:PERIODO.INI` e `:PERIODO.FIN` | `--param PERIODO.INI=01/10/2026 --param PERIODO.FIN=31/10/2026` |
+| Lista (várias empresas) | `IN (:EMPRESAS)` | `--param EMPRESAS=1,2` |
+
+Datas em `DD/MM/AAAA` ou `AAAA-MM-DD`. Os mesmos `--param` valem no `npm run emular`.
+
+**O nome tem que ser igual ao do código.** Se o SQL diz `CAB.CODEMP IN (:EMPRESAS)`, use `--param EMPRESAS=2`. Com `--param CODEMP=2`, nada é filtrado e o painel traz todas as empresas. Ao abrir, o emulador lista os parâmetros que o pacote lê e avisa quando um `--param` não é usado:
+
+```
+[emular] parâmetros que o pacote lê: EMPRESAS, PERIODO.FIN, PERIODO.INI
+[emular] AVISO: --param CODEMP não é lido por nenhuma página do pacote e não muda o resultado.
+```
 
 Outros tipos de `metadata` vistos em componentes reais: `entity:Parceiro@CODPARC` (busca de cadastro) e `multiList:Integer` com `<expression type="SQL">` (lista de opções a partir de um SELECT). O formato com que uma data sai no EL (`${X}`) ainda não foi verificado: confira com o T3 do diagnóstico ou imprimindo o valor.
 
