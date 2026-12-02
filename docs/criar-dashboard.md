@@ -1,12 +1,8 @@
 # Criar um dashboard (stack vite)
 
-A stack `vite` é a padrão: você desenvolve com preview ao vivo e dados reais do ERP, e o build gera o `.zip`. Para outras ferramentas ou SQL no servidor, veja [Stacks](stacks.md).
+A stack `vite` é a padrão: você desenvolve com preview ao vivo e dados reais do ERP, e o build gera o `.zip`. Os comandos (criar, ver, gerar, publicar) estão no [passo a passo do README](../README.md#stack-vite). Aqui está o que vai **dentro** do dashboard. Para outras ferramentas ou SQL no servidor, veja [Stacks](stacks.md).
 
-```bash
-npm run novo -- vendas      # cria dashboards/vendas/
-npm run dev -- vendas       # preview com dados reais
-npm run build -- vendas     # dist-sankhya/vendas.zip
-```
+Nos exemplos, `vendas` é o nome da pasta `dashboards/vendas/`: troque pelo seu.
 
 ## Arquivos
 
@@ -64,7 +60,8 @@ import { lerParametros } from 'sankhya-kit/parametros.js';
 const { CODEMP, DTINI } = lerParametros(); // vazio ou ausente → null
 ```
 
-- No dev, a URL sobrescreve o mock: `http://127.0.0.1:5173/?CODEMP=2`.
+- No dev, a URL sobrescreve o mock: `http://127.0.0.1:5173/?CODEMP=2`. No emulador: `npm run emular -- vendas --param CODEMP=2`.
+- O nome é o `id` do parâmetro no XML do componente: o mesmo em `parametros.json`, na URL, no `--param` e no XML.
 - No ERP, o build gera `<meta ... content="${CODEMP}">` e o servidor preenche com o parâmetro de mesmo `id` declarado no XML do componente ([Publicar no ERP](publicar-no-erp.md#parâmetros)).
 - Parâmetro não declarado no XML chega vazio, sem erro.
 
@@ -88,11 +85,11 @@ import { aplicarMolduraDoBuild } from 'sankhya-kit/erp.js';
 aplicarMolduraDoBuild(); // sem a opção no build, não faz nada
 ```
 
-```
-npm run build -- vendas                     # moldura como o ERP mostra
-npm run build -- vendas --sem-moldura       # esconde filtros laterais e barra de ícones; mantém "Imprimir Gráfico"
-npm run build -- vendas --sem-moldura=tudo  # esconde também o menu do gráfico
-```
+| Comando | Resultado no ERP |
+|---|---|
+| `npm run build -- vendas` | moldura como o ERP mostra |
+| `npm run build -- vendas --sem-moldura` | esconde os filtros laterais e a barra de ícones; mantém "Imprimir Gráfico" |
+| `npm run build -- vendas --sem-moldura=tudo` | esconde também o menu do gráfico |
 
 A opção grava `<meta name="sankhya-kit-moldura">` na entrada do pacote. Direto no código, sem depender do build:
 
@@ -129,9 +126,9 @@ echarts.use([BarChart, GridComponent, TooltipComponent, CanvasRenderer]);
 
 ## Antes de subir no ERP
 
-```bash
+```
 npm run build -- vendas
-npm run emular -- vendas     # abre o pacote como o ERP abriria, com dados reais
+npm run emular -- vendas
 ```
 
-Depois: [Publicar no ERP](publicar-no-erp.md).
+O `emular` abre o pacote como o ERP abriria, com dados reais. Depois: [Publicar no ERP](publicar-no-erp.md).

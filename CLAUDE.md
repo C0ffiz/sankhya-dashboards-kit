@@ -36,6 +36,10 @@ Ao descobrir um comportamento novo do ERP: registre em `docs/debug-e-logs.md` (e
 7. ECharts: importe de `echarts/core` só o que usar.
 8. Repositório público: nenhum dado, nome ou endereço de empresa em código, docs, exemplos ou issues.
 
+## Documentação
+
+O passo a passo de cada stack fica no `README.md`; `docs/` tem os detalhes. Nos exemplos, use um nome concreto (`vendas`, `fiscal`), nunca `<nome>` (no terminal, `<` `>` são redirecionamento), e não ponha comentário na mesma linha do comando (o Prompt de Comando do Windows repassa o `#` como argumento): explique em texto ou tabela. Quando o comando muda entre Windows e macOS/Linux, mostre os dois (`docs/primeiros-passos.md`, seção 5).
+
 ## Antes de publicar uma mudança
 
 `npm test`. Em uma pasta de teste: `npm run novo -- x` (e `--stack jsp`), `npm run build -- x`, `npm run emular -- x`, `npm run diagnostico -- x`, `npm run verificar -- dist-sankhya/x.zip`. Atualize `CHANGELOG.md` e `version` no `package.json` (semver).

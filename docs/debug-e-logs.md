@@ -9,26 +9,36 @@ Guia para quando um dashboard **não abre no ERP**, **abre em branco** ou **não
 | Abre, mas aparece erro de consulta | [Etapa 3](#3-pacote-de-diagnóstico): testes T4, T5 e T6 |
 | Funciona para você e não para outro usuário | [Etapa 3](#3-pacote-de-diagnóstico) aberto **com o usuário que falha** |
 | Funciona no `npm run dev` e não no ERP | [Etapa 1](#1-antes-de-subir-emular-e-verificar) |
+| No emulador, o filtro (empresa, período) não muda nada | [Etapa 1](#1-antes-de-subir-emular-e-verificar): o nome do `--param` tem que ser o mesmo do JSP |
 
 ## 1. Antes de subir: emular e verificar
 
-```bash
-npm run build -- vendas        # já verifica o pacote; se algo estiver errado, não gera o .zip
-npm run emular -- vendas       # serve o .zip como o ERP serve, com dados reais
 ```
+npm run build -- vendas
+npm run emular -- vendas
+```
+
+O `build` já verifica o pacote (se algo estiver errado, não gera o `.zip`); o `emular` serve o `.zip` como o ERP serve, com dados reais. Na stack jsp, `npm run dev -- vendas` faz os dois de uma vez. Troque `vendas` pelo nome da pasta do seu dashboard.
 
 O emulador imita o servidor do ERP: página em `/mge/html5component.mge?entryPoint=...`, arquivos em `${BASE_FOLDER}`, **erro 500 para `index.jsp`** e **404 para caminho relativo**. O terminal lista cada pedido que falhou.
 
 Ele também executa o que o ERP executaria no servidor:
 
 - **JSP:** `<snk:query>` (com dados reais), JSTL `c:` (`out`, `set`, `remove`, `if`, `choose/when/otherwise`, `forEach`, `forTokens`, `catch`, `url`), expressões `${...}` e o trecho Java comum `<% if (request.getAttribute("X") != null) { out.print("..."); } %>`. Um erro de consulta fora de `<c:catch>` dá **500**, como no ERP, com a mensagem na página e no terminal.
-- **Parâmetros do componente:** `${CODUSU_LOG}`, `${BASE_FOLDER}` e os parâmetros que você passar, usados como `${X}` e `:X` (período: `:X.INI`/`:X.FIN`):
+- **Parâmetros do componente:** `${CODUSU_LOG}`, `${BASE_FOLDER}` e os parâmetros que você passar, usados como `${X}`, `:X` e `request.getAttribute("X")` (período: `:X.INI`/`:X.FIN`):
 
-  ```bash
+  ```
   npm run emular -- vendas --param CODEMP=1 --param PERIODO.INI=01/10/2026 --param PERIODO.FIN=31/10/2026
   ```
 
   Também valem na URL (`...&CODEMP=1`) e num `parametros.json` dentro do dashboard (`{ "CODEMP": 1 }`).
+
+  **O nome tem que ser o mesmo que o JSP usa.** Se o SQL filtra por `:EMPRESAS`, passe `--param EMPRESAS=2`; `--param CODEMP=2` não muda nada e a página traz todas as empresas. Ao abrir, o emulador mostra os parâmetros que o pacote lê e avisa quando um `--param` não é usado:
+
+  ```
+  [emular] parâmetros que o pacote lê: EMPRESAS, PERIODO.FIN, PERIODO.INI
+  [emular] AVISO: --param CODEMP não é lido por nenhuma página do pacote e não muda o resultado. Use um destes nomes: ...
+  ```
 - **Consulta pelo navegador** (`/mge/service.sbr`, a que o SankhyaJX faz), com dados reais.
 - **`openApp`:** substituído por um simulador. Ao clicar em "Abrir no ERP", aparece um aviso na página e o terminal mostra a tela e a chave (`[emular] openApp: Central de Notas {"NUNOTA":123}`). A tela não abre (não há ERP local), mas dá para conferir se o botão chama a tela e o registro certos.
 
@@ -44,10 +54,11 @@ Ele também executa o que o ERP executaria no servidor:
 
 Para um `.zip` que não foi gerado pelo kit (outra stack, outra pessoa, versão antiga):
 
-```bash
-npm run verificar -- caminho/painel.zip
-npm run verificar -- caminho/painel.zip --consertar    # refaz as entradas de pasta → painel-corrigido.zip
 ```
+npm run verificar -- caminho/painel.zip
+```
+
+Com `--consertar` no fim, ele refaz as entradas de pasta e grava `painel-corrigido.zip` ao lado.
 
 ## 2. No ERP: o devtools
 
@@ -66,10 +77,10 @@ Anote o endereço completo da página. Ele mostra `entryPoint`, `nuGdg` (número
 
 É um `.zip` com páginas de teste em camadas. A primeira que falha mostra onde está o problema.
 
-```bash
-npm run diagnostico -- vendas      # testes + o dashboard "vendas" dentro do mesmo pacote
-npm run diagnostico                # só os testes
-```
+| Comando | Gera |
+|---|---|
+| `npm run diagnostico -- vendas` | `dist-sankhya/vendas-diagnostico.zip`: os testes + o dashboard `vendas` no mesmo pacote |
+| `npm run diagnostico` | só os testes |
 
 ### Passo a passo
 
@@ -140,7 +151,7 @@ Use o modelo **"Problema no ERP"** do repositório e inclua:
 - o **relatório do diagnóstico**, ou a primeira página `tN.jsp` que falhou;
 - o endereço da requisição `html5component.mge` e o **status** (Etapa 2);
 - o trecho do `server.log`, se houver (Etapa 4);
-- a saída de `npm run verificar -- <arquivo.zip>`;
+- a saída de `npm run verificar -- dist-sankhya/vendas.zip` (com o seu `.zip`);
 - versão do kit (`package.json`), stack e se é produção ou base de testes.
 
 ## Erros conhecidos
