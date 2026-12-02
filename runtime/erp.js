@@ -158,7 +158,7 @@ export function esconderMoldura({ filtros = true, barraTopo = true, menuGrafico 
 }
 
 /**
- * Aplica a moldura escolhida no build: `npm run build -- <nome> --sem-moldura` (ou `--sem-moldura=tudo`)
+ * Aplica a moldura escolhida no build: `npm run build -- vendas --sem-moldura` (ou `--sem-moldura=tudo`)
  * grava <meta name="sankhya-kit-moldura"> na entrada. Sem a opção, não faz nada.
  * Chame uma vez no início do dashboard. Devolve o valor aplicado ou null.
  */

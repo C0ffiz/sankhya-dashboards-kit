@@ -15,16 +15,19 @@ if (PRECISA_REDE.includes(process.argv[2]) && (process.env.HTTPS_PROXY || proces
 const AJUDA = `
 sankhya-dash — dashboards HTML5 para o Construtor de Componentes de BI do Sankhya
 
-Uso (na raiz do projeto):  npm run <comando> -- [nome] [--opções]
+Uso (na raiz do projeto):  npm run COMANDO -- NOME [--opções]
+  NOME é a pasta do dashboard em dashboards/. Ex.: npm run dev -- vendas   (sem < >)
+  O "--" separa o que é do npm do que é do kit. No PowerShell, use npm.cmd no lugar de npm.
 
-  novo <nome> [--stack vite|jsp|html]   cria dashboards/<nome>/ a partir de um modelo (padrão: vite)
-  dev <nome>                            preview com dados reais (proxy local + .env)
-  build <nome> [--sem-moldura[=tudo]]   gera dist-sankhya/<nome>.zip, verificado, pronto para o ERP
+  novo NOME [--stack vite|jsp|html]     cria dashboards/NOME/ a partir de um modelo (padrão: vite)
+  dev NOME                              vite/html: preview ao vivo com dados reais
+                                        jsp: gera o pacote e abre no emulador [--param X=valor ...]
+  build NOME [--sem-moldura[=tudo]]     gera dist-sankhya/NOME.zip, verificado, pronto para o ERP
                                         --sem-moldura: esconde filtros laterais e barra de ícones (=tudo: e o menu do gráfico)
-  diagnostico [nome]                    gera um .zip de testes para descobrir por que um componente não abre
-  verificar <arquivo.zip|nome>          confere um .zip (inclusive de outra stack) [--consertar] [--entrada x.jsp]
-  emular <arquivo.zip|nome>             serve o .zip como o ERP serve, com dados reais (inclusive <snk:query>)
-                                        [--param NOME=valor ...] [--porta 5299]
+  diagnostico [NOME]                    gera um .zip de testes para descobrir por que um componente não abre
+  verificar NOME|arquivo.zip            confere um .zip (inclusive de outra stack) [--consertar] [--entrada x.jsp]
+  emular NOME|arquivo.zip               serve o .zip como o ERP serve, com dados reais (inclusive <snk:query>)
+                                        [--param X=valor ...] (X = id do parâmetro no XML) [--porta 5299]
   proxy [--porta 8787]                  sobe só o proxy local (stacks com servidor de dev próprio)
 
 Documentação: README.md e docs/ do sankhya-dashboards-kit.
@@ -65,6 +68,26 @@ if (!comando || comando === 'ajuda' || comando === '--help' || comando === '-h' 
 }
 
 const { posicionais, opcoes } = lerArgs(resto);
+
+// Sem o "--" depois do comando (ou no PowerShell, que o remove ao chamar o npm.ps1), o npm fica com as
+// opções (--stack, --param...) e entrega ao kit só os valores. O npm as deixa em npm_config_<opção>.
+const OPCOES_DO_KIT = ['stack', 'param', 'porta', 'entrada', 'sem-moldura', 'consertar'];
+const engolidas = OPCOES_DO_KIT.filter((o) => process.env[`npm_config_${o.replace(/-/g, '_')}`] !== undefined && !(o in opcoes));
+if (engolidas.length) {
+  console.error(
+    `\n[${comando}] O npm ficou com ${engolidas.map((o) => `--${o}`).join(', ')} e não repassou ao kit.\n` +
+      `  Isso acontece quando falta o "--" depois do comando, ou no PowerShell do Windows, que remove o "--".\n` +
+      `  Escreva:            npm run ${comando} -- ${posicionais[0] ?? 'vendas'} --${engolidas[0]} ...\n` +
+      `  No PowerShell use:  npm.cmd run ${comando} -- ${posicionais[0] ?? 'vendas'} --${engolidas[0]} ...`,
+  );
+  process.exit(1);
+}
+const placeholder = posicionais.find((p) => /^<.+>$|^\[.+\]$/.test(p));
+if (placeholder) {
+  console.error(`\n[${comando}] "${placeholder}" é o modelo da documentação: troque pelo nome, sem < > ou [ ]. Ex.: npm run ${comando} -- ${placeholder.slice(1, -1)}`);
+  process.exit(1);
+}
+
 try {
   const executar = await COMANDOS[comando]();
   await executar(posicionais, opcoes);

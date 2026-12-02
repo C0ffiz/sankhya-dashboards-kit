@@ -1,11 +1,15 @@
 # dashboards/
 
-Cada subpasta é um dashboard. Crie com:
+Cada subpasta é um dashboard. O nome da pasta é o que você digita nos comandos (`npm run dev -- vendas` usa `dashboards/vendas/`).
 
-```bash
-npm run novo -- <nome>                # stack vite (padrão)
-npm run novo -- <nome> --stack jsp    # consulta no servidor, sem preview local
-npm run novo -- <nome> --stack html   # outra ferramenta de front-end
-```
+Para criar, rode na raiz do projeto (troque `vendas` pelo nome que quiser):
 
-O `dashboard.json` de cada pasta diz a stack e o nome da entrada no ERP. Detalhes em `docs/stacks.md`.
+| Comando | Stack |
+|---|---|
+| `npm run novo -- vendas` | vite (padrão) |
+| `npm run novo -- vendas --stack jsp` | jsp: SQL no servidor do ERP |
+| `npm run novo -- vendas --stack html` | html: outra ferramenta de front-end |
+
+Ou crie a pasta à mão, com um `dashboard.json` (`{ "stack": "jsp", "entrada": "painel.jsp" }`).
+
+Passo a passo de cada stack e o que é o `dashboard.json`: [README do kit](../README.md#4-passo-a-passo-por-stack).

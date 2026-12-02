@@ -2,6 +2,31 @@
 
 Versionamento semântico. Projetos que usam o kit como dependência: veja [docs/usar-como-dependencia.md](docs/usar-como-dependencia.md).
 
+## 2.6.0 — 2026-12-02
+
+### Documentação reescrita
+
+- `README.md` com o passo a passo de cada stack (vite, jsp, html): criar, ver com dados reais, gerar, testar e publicar.
+- Novas seções no README:
+  - "Como digitar os comandos": o que é o `--`; o nome é o da pasta; nada de `<` `>`.
+  - "A pasta do dashboard e o `dashboard.json`": o que o `novo` cria; como trocar o nome da entrada (`painel.jsp`); como trazer um JSP que já existe.
+  - "Parâmetros do componente": o nome do `--param` é o mesmo do código; período e lista.
+- `docs/primeiros-passos.md`: tabela Windows (PowerShell e Prompt de Comando) × macOS/Linux para copiar o `.env`, fixar porta e o `--` no PowerShell; novos problemas comuns.
+- Exemplos com nomes concretos em toda a documentação, sem `<nome>` e sem comentário na linha do comando (o Prompt de Comando repassa o `#` como argumento).
+
+### Novo
+
+- `npm run dev` funciona na stack jsp: gera o pacote e abre no emulador, com dados reais (`--param` aceito). Sem recarga automática.
+- `npm run emular` lista os parâmetros que o pacote lê (`:X`, `${X}`, `request.getAttribute("X")`). Também avisa quando um `--param` não é lido por nenhuma página. Exemplo: `--param CODEMP=2` num JSP que filtra por `:EMPRESAS` não muda o resultado, e antes não havia aviso.
+- O `novo` mostra os arquivos criados, o que é o `dashboard.json` e os próximos passos da stack.
+
+### Mensagens mais claras
+
+- Quando o npm fica com as opções do kit (faltou o `--`, ou o PowerShell o removeu), o comando para e mostra como digitar (`npm.cmd` no PowerShell). Antes, a opção sumia em silêncio: por exemplo, `--stack jsp` criava um dashboard vite.
+- Nome digitado com `< >` ou `[ ]` (copiado da documentação): o comando para e mostra o nome certo.
+- Stack jsp com o arquivo de entrada renomeado sem mudar `"entrada"`: o build diz qual arquivo existe e o que mudar.
+- Pasta em `dashboards/` sem `dashboard.json`: diz que falta o arquivo e mostra um exemplo, em vez de "não encontrado".
+
 ## 2.5.1 — 2026-11-25
 
 ### Correção

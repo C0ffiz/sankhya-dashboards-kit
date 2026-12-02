@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { avaliar, interpolar } from '../lib/el.mjs';
-import { ErroJsp, ErroNaoSuportado, ligarParametros, renderizarJsp } from '../lib/jsp-emulado.mjs';
+import { ErroJsp, ErroNaoSuportado, ligarParametros, parametroUsado, parametrosUsados, renderizarJsp } from '../lib/jsp-emulado.mjs';
 
 /** Executor falso: devolve o formato do DbExplorerSP e guarda os SQL recebidos. */
 function executorFalso(tabelas = {}) {
@@ -85,4 +85,21 @@ test('c:forTokens, c:set, c:if e isELIgnored', async () => {
 test('recurso não suportado não é engolido por c:catch', async () => {
   await assert.rejects(renderizarJsp('<%@ taglib prefix="c" uri="y"%><c:catch var="e"><c:import url="x"/></c:catch>', {}), ErroNaoSuportado);
   await assert.rejects(renderizarJsp('<% System.out.println("x"); %>', {}), ErroNaoSuportado);
+});
+
+test('parametrosUsados: :X e :X.INI no SQL, request.getAttribute e ${X}; ignora colunas, variáveis e textos', () => {
+  const jsp = `<%-- comentário com :COMENTADO e \${COMENTADO} --%>
+<link href="\${BASE_FOLDER}a.css"> \${CODUSU_LOG} \${EMPRESA_TITULO} \${empty FILTRO ? 'todos' : FILTRO}
+<snk:query var="notas">
+  SELECT TO_CHAR(DTNEG, 'HH24:MI') FROM TGFCAB CAB
+   WHERE CAB.DTNEG >= TRUNC(CAST(:PERIODO.INI AS DATE)) AND CAB.DTNEG < :PERIODO.FIN + 1
+   <% if (request.getAttribute("EMPRESAS") != null) { out.print(" AND CAB.CODEMP IN (:EMPRESAS) "); } %>
+</snk:query>
+<c:forEach items="\${notas.rows}" var="linha">\${linha.NUNOTA} \${notas.rows[0].VLRNOTA} \${'TEXTO'}</c:forEach>`;
+  const usados = parametrosUsados(jsp);
+  assert.deepEqual([...usados].sort(), ['EMPRESAS', 'EMPRESA_TITULO', 'FILTRO', 'PERIODO.FIN', 'PERIODO.INI']);
+  assert.equal(parametroUsado('CODEMP', usados), false); // o caso que motivou o aviso do emulador
+  assert.equal(parametroUsado('EMPRESAS', usados), true);
+  assert.equal(parametroUsado('PERIODO.INI', usados), true);
+  assert.equal(parametroUsado('PERIODO', usados), true);
 });

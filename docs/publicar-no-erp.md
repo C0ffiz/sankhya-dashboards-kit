@@ -8,12 +8,14 @@ Fluxo recomendado: **base de testes → `npm run diagnostico` se algo falhar →
 
 ## Passo a passo
 
-1. Gere o pacote:
+1. Gere o pacote (troque `vendas` pelo nome da pasta do seu dashboard):
 
-   ```bash
-   npm run build -- vendas
-   npm run emular -- vendas     # opcional: abre o pacote como o ERP abriria
    ```
+   npm run build -- vendas
+   npm run emular -- vendas
+   ```
+
+   O `emular` é opcional: abre o pacote como o ERP abriria.
 
 2. No Sankhya: **Configurações > Avançado > Construtor de Componentes de BI**.
 3. Crie um componente (ou abra o existente) e **anexe** `dist-sankhya/vendas.zip`.
@@ -59,6 +61,7 @@ Como chegam ao JSP: cada `<parameter id="X">` vira **atributo da requisição** 
 | EL no JSP (stacks vite/html, via `parametros.json`) | `${X}` → a meta `snk-param` → `lerParametros().X` |
 | `<snk:query>` (stack jsp) | `:X`; período: `:X.INI` e `:X.FIN` |
 | Parâmetro não declarado | chega vazio, sem erro |
+| Na sua máquina, antes de publicar | `npm run emular -- vendas --param CODEMP=1 --param PERIODO.INI=01/10/2026 --param PERIODO.FIN=31/10/2026`, com o **mesmo** `id` do XML. O emulador lista os parâmetros que o pacote lê e avisa quando um `--param` não é usado |
 
 Outros tipos de `metadata` vistos em componentes reais: `entity:Parceiro@CODPARC` (busca de cadastro) e `multiList:Integer` com `<expression type="SQL">` (lista de opções a partir de um SELECT). O formato com que uma data sai no EL (`${X}`) ainda não foi verificado: confira com o T3 do diagnóstico ou imprimindo o valor.
 
@@ -77,6 +80,6 @@ Verificado num ERP real com o pacote de diagnóstico:
 | Moldura (filtros laterais, barra de ícones, menu do gráfico) | Janelas de cima, mesma origem: dá para esconder com `esconderMoldura()` (`sankhya-kit/erp.js`) |
 | SankhyaJX | Declara-se como `class JX` global: use `JX`, nunca `window.JX` (que é `undefined`) |
 
-Para esconder o painel lateral de filtros e a barra de ícones da janela: `npm run build -- <nome> --sem-moldura` (o dashboard precisa chamar `aplicarMolduraDoBuild()`; ver [Criar um dashboard](criar-dashboard.md#esconder-a-moldura-do-erp-filtros-laterais-e-barra-de-ícones)).
+Para esconder o painel lateral de filtros e a barra de ícones da janela: `npm run build -- vendas --sem-moldura` (o dashboard precisa chamar `aplicarMolduraDoBuild()`; ver [Criar um dashboard](criar-dashboard.md#esconder-a-moldura-do-erp-filtros-laterais-e-barra-de-ícones)).
 
 Algo deu errado? [Debug e logs](debug-e-logs.md).
