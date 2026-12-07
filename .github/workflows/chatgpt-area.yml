@@ -1,0 +1,32 @@
+# O ChatGPT/Codex não escreve neste repositório (AGENTS.md): branch chatgpt/* ou codex/* com qualquer mudança é
+# reprovada. Outras branches passam direto.
+name: ChatGPT não escreve aqui
+
+on:
+  pull_request:
+  push:
+    branches: ['chatgpt/**', 'codex/**']
+
+permissions:
+  contents: read
+
+jobs:
+  sem-mudancas:
+    if: startsWith(github.head_ref || github.ref_name, 'chatgpt/') || startsWith(github.head_ref || github.ref_name, 'codex/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Nenhum arquivo alterado
+        env:
+          BASE: ${{ github.base_ref || 'main' }}
+        run: |
+          git fetch --no-tags origin "$BASE"
+          mudados=$(git diff --name-only "origin/$BASE"...HEAD)
+          if [ -n "$mudados" ]; then
+            echo "O ChatGPT não escreve neste repositório (veja AGENTS.md). Arquivos alterados:"
+            printf '%s\n' "$mudados"
+            exit 1
+          fi
+          echo "OK: nenhuma mudança"

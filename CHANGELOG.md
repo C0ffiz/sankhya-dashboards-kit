@@ -2,6 +2,13 @@
 
 Versionamento semântico. Projetos que usam o kit como dependência: veja [docs/usar-como-dependencia.md](docs/usar-como-dependencia.md).
 
+## 2.7.2 — 2026-12-07
+
+### Documentação
+
+- `AGENTS.md`: instruções para o ChatGPT e o Codex. Eles rodam os comandos (os que criam arquivos, só numa pasta de teste fora do repositório) e tiram dúvidas, com as mesmas regras de segurança, mas não alteram o kit.
+- Verificação no GitHub (`.github/workflows/chatgpt-area.yml`): branch `chatgpt/*` ou `codex/*` com qualquer mudança é reprovada.
+
 ## 2.7.1 — 2026-12-02
 
 ### Documentação
