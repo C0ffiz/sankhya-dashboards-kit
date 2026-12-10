@@ -2,6 +2,12 @@
 
 Versionamento semântico. Projetos que usam o kit como dependência: veja [docs/usar-como-dependencia.md](docs/usar-como-dependencia.md).
 
+## 2.8.1 — 2026-12-10
+
+### Documentação
+
+- `docs/consultas-no-servidor.md`: num cartão da tela inicial, `CODUSU_LOG` chegou vazio ao `dados.jsp` (visto no ERP); como usar o `userID` da página como reserva e o cuidado com ele.
+
 ## 2.8.0 — 2026-12-10
 
 ### Novo: usuário logado nas consultas do servidor

@@ -64,6 +64,15 @@ minhasTelas: `SELECT P.IDACESSO FROM TDDPER P WHERE P.CODUSU = :CODUSU_LOG AND P
 - O valor é o código do usuário que o ERP passa à página (o mesmo `${CODUSU_LOG}` do JSP). Não vem do navegador: um parâmetro de URL com esse nome é ignorado, e quem abre não consegue se passar por outro usuário.
 - Sem o valor (fora do ERP), vale `-1`. No emulador, ele vem do `userID` da página: `npm run emular -- vendas` e troque `userID=0` por `userID=48` no endereço "só o componente".
 - Não use `STP_GET_CODUSULOGADO` no `<snk:query>`: no ERP ele devolve 0 (o SUP) ali, e uma consulta de permissões feita com ele traz as de todo mundo.
+- **Atenção (visto no ERP em 10/12/2026):** num componente usado como **cartão da tela inicial**, `CODUSU_LOG` chegou **vazio** ao `dados.jsp` (o SQL recebeu `-1`), embora o endereço do cartão tivesse `userID=48`. Até confirmar em que telas o atributo chega, use o `userID` da página como reserva, declarado como parâmetro numérico:
+
+  ```js
+  // consultas: CODUSU = CASE WHEN :CODUSU_LOG > 0 THEN :CODUSU_LOG ELSE :USUARIO END, com parametros: { USUARIO: 'numero' }
+  const usuario = Number(new URL(document.baseURI || location.href).searchParams.get('userID')) || 0;
+  await consultarServidor('minhas', usuario > 0 ? { USUARIO: usuario } : {});
+  ```
+
+  O `userID` vem do endereço que o ERP monta, mas pode ser trocado por quem editar a URL: não use esse caminho para dados que um usuário não pode ver de outro.
 
 ## 2. Chame no dashboard
 
