@@ -13,10 +13,11 @@ const DEFS = validarDefinicoes({
   },
   emp: { sql: 'SELECT CODEMP FROM TSIEMP WHERE CODEMP = :COD', parametros: { COD: 'numero' } },
   nat: 'SELECT CODNAT FROM TGFNAT',
+  meu: 'SELECT CODUSU, NOMEUSU FROM TSIUSU WHERE CODUSU = :CODUSU_LOG',
 });
 
 /** Executa o dados.jsp com os parâmetros de uma URL e um executor falso. */
-async function chamar(busca, linhas = [{ NUNOTA: 1, OBS: 'a < b & "c"', H: null }]) {
+async function chamar(busca, linhas = [{ NUNOTA: 1, OBS: 'a < b & "c"', H: null }], extras = {}) {
   const recebidos = [];
   const executarSql = async (sql) => {
     recebidos.push(sql);
@@ -27,6 +28,7 @@ async function chamar(busca, linhas = [{ NUNOTA: 1, OBS: 'a < b & "c"', H: null 
   const atributos = {
     __param: Object.fromEntries([...pares].reverse()),
     __paramValues: pares.reduce((acc, [k, v]) => ((acc[k] ??= []).push(v), acc), {}),
+    ...extras,
   };
   const saida = await renderizarJsp(gerarJspDados(DEFS), { atributos, executarSql });
   return { saida: saida.replace(/\s+/g, ' '), recebidos };
@@ -75,4 +77,17 @@ test('definições inválidas são recusadas no build', () => {
     { a: { sql: 'SELECT 1 FROM DUAL /*SE X*/', parametros: { X: 'numero' } } },
   ];
   for (const d of ruins) assert.throws(() => validarDefinicoes(d), /consultas do servidor/, JSON.stringify(d));
+});
+
+test(':CODUSU_LOG vem do atributo do ERP, nunca da URL; sem ele, -1', async () => {
+  const comErp = await chamar('q=meu', [{ CODUSU: 48 }], { CODUSU_LOG: '48' });
+  assert.match(comErp.recebidos[0], /WHERE CODUSU = 48$/);
+  const pelaUrl = await chamar('q=meu&CODUSU_LOG=1', [{ CODUSU: 1 }]);
+  assert.match(pelaUrl.recebidos[0], /WHERE CODUSU = -1$/);
+  const naoNumero = await chamar('q=meu', [{ CODUSU: 1 }], { CODUSU_LOG: '1 OR 1=1' });
+  assert.equal(naoNumero.recebidos.length, 0);
+});
+
+test(':CODUSU_LOG não pode ser declarado em parametros', () => {
+  assert.throws(() => validarDefinicoes({ x: { sql: 'SELECT 1 FROM DUAL WHERE 1 = :CODUSU_LOG', parametros: { CODUSU_LOG: 'numero' } } }), /reservados/);
 });

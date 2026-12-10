@@ -53,6 +53,18 @@ E no `dashboard.json`:
 - `:X` dentro de texto entre aspas (`'HH24:MI'`) não é parâmetro.
 - O build recusa: SQL que não começa com `SELECT`/`WITH`, `;`, `${`, `<%`, tags JSP, parâmetro não declarado.
 
+### Usuário logado: `:CODUSU_LOG`
+
+Para filtrar pelo usuário que abriu o dashboard (por exemplo, "minhas telas", "meus pedidos"), use `:CODUSU_LOG` no SQL, sem declarar em `parametros`:
+
+```js
+minhasTelas: `SELECT P.IDACESSO FROM TDDPER P WHERE P.CODUSU = :CODUSU_LOG AND P.ACESSO <> '0'`,
+```
+
+- O valor é o código do usuário que o ERP passa à página (o mesmo `${CODUSU_LOG}` do JSP). Não vem do navegador: um parâmetro de URL com esse nome é ignorado, e quem abre não consegue se passar por outro usuário.
+- Sem o valor (fora do ERP), vale `-1`. No emulador, ele vem do `userID` da página: `npm run emular -- vendas` e troque `userID=0` por `userID=48` no endereço "só o componente".
+- Não use `STP_GET_CODUSULOGADO` no `<snk:query>`: no ERP ele devolve 0 (o SUP) ali, e uma consulta de permissões feita com ele traz as de todo mundo.
+
 ## 2. Chame no dashboard
 
 ```js

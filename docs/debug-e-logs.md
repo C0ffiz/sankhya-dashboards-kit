@@ -165,6 +165,7 @@ Use o modelo **"Problema no ERP"** do repositório e inclua:
 | `window.JX` é `undefined`, mas o dashboard funciona | O SankhyaJX é `class JX` global, que não vira propriedade de `window` | Normal. Use `JX`/`typeof JX`. | — |
 | Dashboard abre, mas a consulta falha só para alguns usuários | Esses usuários não podem usar `DbExplorerSP.executeQuery` pelo navegador | Confirme com T4/T6 logado como o usuário. Use [consultas no servidor](consultas-no-servidor.md) (não libere o DBExplorer para todos: ele permite consultar qualquer tabela). | — |
 | Página JSP inteira dá 500 depois de mudar um SQL | `<snk:query>` com erro, sem `<c:catch>` | Envolva cada consulta em `<c:catch var="erro">` e mostre `${erro.message}`. | — |
+| Consulta do servidor "do usuário logado" traz dados de todos | `STP_GET_CODUSULOGADO` devolve 0 (SUP) dentro do `<snk:query>` | Use `:CODUSU_LOG` no SQL ([consultas-no-servidor.md](consultas-no-servidor.md)). | 2.8.0 |
 | Alteração no componente fica "pendente" em produção | Produção exige aprovação do SUP (Autorização de Customizações) | Teste na base de testes; leve para produção só a versão final. | — |
 | `${algo}` some do JS/CSS inline do JSP | O servidor interpreta `${...}` em todo o `.jsp` | JS/CSS em arquivos (`${BASE_FOLDER}...`), ou JS sem `${`. | — |
 

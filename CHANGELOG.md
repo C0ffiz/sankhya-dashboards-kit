@@ -2,6 +2,14 @@
 
 Versionamento semântico. Projetos que usam o kit como dependência: veja [docs/usar-como-dependencia.md](docs/usar-como-dependencia.md).
 
+## 2.8.0 — 2026-12-10
+
+### Novo: usuário logado nas consultas do servidor
+
+- `:CODUSU_LOG` no SQL de `consultasServidor` vira o código do usuário logado que o ERP passa à página (`${CODUSU_LOG}`), sem declarar em `parametros`. Não vem do navegador (parâmetro de URL com o nome é ignorado); sem o valor, `-1`. É reservado: não pode ser declarado.
+- Motivo: no `<snk:query>`, `STP_GET_CODUSULOGADO` devolve 0 (SUP) no ERP, e uma consulta de permissões feita com ele traz as de todos os grupos. Registrado em `docs/debug-e-logs.md`.
+- Documentado em `docs/consultas-no-servidor.md`; testes em `test/consultas-servidor.test.mjs`.
+
 ## 2.7.2 — 2026-12-07
 
 ### Documentação
